@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Translator</title></head>
+<body>
+  <h1>English to French Translator</h1>
+  <textarea id="input" rows="4" cols="50" placeholder="Enter text..."></textarea><br>
+  <button onclick="translateText()">Translate</button>
+  <h3>Translation:</h3>
+  <p id="output"></p>
+
+  <script>
+    async function translateText() {
+      const text = document.getElementById("input").value;
+      const response = await fetch("http://localhost:8000/translate/", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: text})
+      });
+      const data = await response.json();
+      document.getElementById("output").innerText = data.translated_text;
+    }
+  </script>
+</body>
+</html>
